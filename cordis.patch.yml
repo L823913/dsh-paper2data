@@ -1,0 +1,9 @@
+# 由 dsh plugin add 自动挂载；请勿用其他 id 重复挂载本插件。
+- insert:
+    - id: dsh-paper2data
+      name: dsh-paper2data
+      config:
+        maxPdfMb: 50
+        maxPapers: 20
+        maxRenderPages: 12
+        maxRenderPixels: 25000000

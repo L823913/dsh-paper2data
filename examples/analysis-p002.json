@@ -1,0 +1,309 @@
+{
+  "title": "数字基础设施与城市创新：合成示例论文 B",
+  "authors": ["合成示例"],
+  "year": 2026,
+  "doi": "",
+  "researchQuestion": "宽带普及是否与同一城市创新产出的增加相关？",
+  "design": "双向固定效应、动态趋势检查与替代测量稳健性检验",
+  "sample": "2011—2020年中国地级市平衡面板，剔除行政区划发生调整的城市",
+  "readingGuide": {
+    "oneSentence": "作者用同一城市随时间的变化检验宽带普及与城市创新的关系，并用动态趋势和替代专利测量检查结论是否可靠。",
+    "problem": "数字基础设施可能通过降低信息成本促进创新，但城市间原始禀赋差异会干扰简单比较。",
+    "gap": "既有研究较少同时处理城市固定禀赋、共同年份冲击和事前趋势。",
+    "coreIdea": "把信息成本机制转化为双向固定效应模型，再用动态系数和替代测量逐层检查。",
+    "narrative": "作者先提出宽带降低知识交流成本的机制，再构造城市和年份双向固定效应模型；表2给出基准关系，图2检查扩张前后的动态趋势，表3替换创新测量，试图说明正相关并非单一指标造成。",
+    "prerequisites": ["面板数据", "固定效应", "条件平行趋势", "事件时间与动态系数"],
+    "storyBeats": [
+      {
+        "order": 1,
+        "title": "从信息成本到创新产出",
+        "whatAuthorDoes": "提出宽带普及降低知识交流成本并促进创新的故事。",
+        "whyItMatters": "提供实证模型要检验的核心机制。",
+        "claimIds": ["c1"],
+        "formulaIds": [],
+        "exhibitIds": [],
+        "evidence": [{ "page": 1, "quote": "本文讲述的故事是：宽带普及降低知识交流成本，进而提高城市创新产出；作者先用双向固定效应控制不随时间变化的城市特征和共同年份冲击，再检查动态趋势与替代测量。", "section": "研究故事" }]
+      },
+      {
+        "order": 2,
+        "title": "把故事写成面板模型",
+        "whatAuthorDoes": "用城市固定效应和年份固定效应分离两类混杂因素。",
+        "whyItMatters": "明确beta来自同一城市内部变化，而非城市间简单均值差。",
+        "claimIds": ["c1"],
+        "formulaIds": ["f1"],
+        "exhibitIds": [],
+        "evidence": [{ "page": 1, "quote": "系数beta刻画同一城市宽带普及变化与创新变化之间的关系，识别依赖条件平行趋势，而不是简单比较不同城市的平均值。", "section": "模型解释" }]
+      },
+      {
+        "order": 3,
+        "title": "基准回归与动态趋势相互印证",
+        "whatAuthorDoes": "用表2估计平均关系，再用图2检查扩张前是否已有差异趋势。",
+        "whyItMatters": "显著系数不能替代识别假设检查。",
+        "claimIds": ["c1", "c2"],
+        "formulaIds": ["f1"],
+        "exhibitIds": ["tab2", "fig2"],
+        "evidence": [{ "page": 2, "quote": "图2用于检查扩张前是否已经存在差异趋势，而不是用来证明所有城市都具有完全相同的效应。", "section": "动态趋势" }]
+      },
+      {
+        "order": 4,
+        "title": "用替代测量检查稳健性",
+        "whatAuthorDoes": "将专利计数替换为人均发明专利，观察系数方向。",
+        "whyItMatters": "检验结论是否完全依赖一种因变量测量。",
+        "claimIds": ["c1"],
+        "formulaIds": ["f1"],
+        "exhibitIds": ["tab3"],
+        "evidence": [{ "page": 2, "quote": "Robustness Table 3 replaces patent counts with invention patents per capita and the coefficient remains positive.", "section": "稳健性检验" }]
+      }
+    ]
+  },
+  "conclusions": [
+    {
+      "id": "c1",
+      "statement": "合成文本报告，在双向固定效应设定下宽带普及与城市创新呈正相关。",
+      "evidence": [{ "page": 2, "quote": "Table 2: In the two-way fixed-effects regression, the coefficient on Broadband is 0.18 with a standard error of 0.05, and city and year fixed effects are included.", "section": "基准结果" }],
+      "confidence": 0.99
+    },
+    {
+      "id": "c2",
+      "statement": "合成文本描述扩张前动态系数接近零、扩张后转正，作为条件平行趋势的文本性支持。",
+      "evidence": [{ "page": 2, "quote": "Figure 2: The dynamic coefficients before broadband expansion are close to zero, while the coefficients after expansion become positive; the vertical axis is the estimated effect and the horizontal axis is event time.", "section": "动态趋势" }],
+      "confidence": 0.95
+    }
+  ],
+  "concepts": [
+    {
+      "id": "k1",
+      "name": "信息成本机制",
+      "definition": "宽带通过降低知识交流成本影响创新产出的解释路径。",
+      "whyItMatters": "它把技术基础设施与创新型结果连接起来。",
+      "novelty": "该合成示例仅将其作为研究动机，不能据此认定机制已被单独识别。",
+      "commonConfusion": "机制叙事不等于中介机制已经通过专门检验。",
+      "evidence": [{ "page": 1, "quote": "本文讲述的故事是：宽带普及降低知识交流成本，进而提高城市创新产出；作者先用双向固定效应控制不随时间变化的城市特征和共同年份冲击，再检查动态趋势与替代测量。", "section": "研究故事" }]
+    },
+    {
+      "id": "k2",
+      "name": "条件平行趋势",
+      "definition": "在没有宽带扩张的反事实中，处理状态不同的城市应保持可比较的趋势。",
+      "whyItMatters": "它决定动态系数能否被解释为扩张相关效应。",
+      "novelty": "不是新方法，而是该识别故事的关键假设。",
+      "commonConfusion": "事前系数不显著并不能证明平行趋势必然成立。",
+      "evidence": [{ "page": 1, "quote": "系数beta刻画同一城市宽带普及变化与创新变化之间的关系，识别依赖条件平行趋势，而不是简单比较不同城市的平均值。", "section": "模型解释" }]
+    }
+  ],
+  "formulas": [
+    {
+      "id": "f1",
+      "label": "公式(1)：双向固定效应模型",
+      "page": 1,
+      "expression": "Innovation_{it} = \\beta Broadband_{it} + \\gamma X_{it} + \\mu_i + \\lambda_t + \\varepsilon_{it}",
+      "format": "latex",
+      "transcription": "reconstructed",
+      "purpose": "利用同一城市随时间的变化估计宽带普及与创新之间的条件相关关系。",
+      "symbols": [
+        { "symbol": "Innovation_it", "meaning": "城市i在年份t的创新产出", "unit": "每万人发明专利授权量" },
+        { "symbol": "Broadband_it", "meaning": "城市i在年份t的宽带普及", "unit": "每百人接入户数" },
+        { "symbol": "X_it", "meaning": "控制变量向量，包括实际人均GDP对数", "unit": "依变量而定" },
+        { "symbol": "mu_i", "meaning": "城市固定效应", "unit": "模型截距成分" },
+        { "symbol": "lambda_t", "meaning": "年份固定效应", "unit": "模型截距成分" },
+        { "symbol": "beta", "meaning": "宽带变化的条件下回归系数", "unit": "依两侧变量单位而定" }
+      ],
+      "assumptions": ["条件平行趋势", "模型设定与误差结构满足作者采用的推断条件"],
+      "derivationSteps": [],
+      "dependsOn": [],
+      "variableIds": ["v_innovation", "v_broadband", "v_gdp"],
+      "evidence": [{ "page": 1, "quote": "Equation (1): Innovation_it = beta Broadband_it + gamma X_it + mu_i + lambda_t + epsilon_it, where mu_i denotes city fixed effects and lambda_t denotes year fixed effects.", "section": "模型" }]
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "tab2",
+      "kind": "table",
+      "label": "Table 2",
+      "page": 2,
+      "caption": "双向固定效应基准回归。",
+      "reading": "将Broadband系数0.18与公式(1)的beta对应，同时读取标准误0.05和固定效应包含情况；不能只看系数正负。",
+      "elements": [
+        { "name": "0.18", "meaning": "宽带变量的估计系数" },
+        { "name": "0.05", "meaning": "该系数的标准误" },
+        { "name": "城市和年份固定效应", "meaning": "对应公式中的mu_i与lambda_t" }
+      ],
+      "linkedFormulaIds": ["f1"],
+      "linkedConceptIds": [],
+      "claimIds": ["c1"],
+      "variableIds": ["v_innovation", "v_broadband"],
+      "visualStatus": "text_only",
+      "visualNotes": "",
+      "evidence": [{ "page": 2, "quote": "Table 2: In the two-way fixed-effects regression, the coefficient on Broadband is 0.18 with a standard error of 0.05, and city and year fixed effects are included.", "section": "基准结果" }]
+    },
+    {
+      "id": "fig2",
+      "kind": "figure",
+      "label": "Figure 2",
+      "page": 2,
+      "caption": "The dynamic coefficients before broadband expansion are close to zero, while the coefficients after expansion become positive; the vertical axis is the estimated effect and the horizontal axis is event time.",
+      "reading": "按图注将横轴识别为事件时间、纵轴识别为估计效应，分别阅读扩张前与扩张后的系数；未直接检查置信区间或图像像素。",
+      "elements": [
+        { "name": "横轴", "meaning": "相对宽带扩张的事件时间" },
+        { "name": "纵轴", "meaning": "动态估计效应" },
+        { "name": "扩张前系数", "meaning": "用于检查预趋势，而非证明识别假设" }
+      ],
+      "linkedFormulaIds": ["f1"],
+      "linkedConceptIds": ["k2"],
+      "claimIds": ["c2"],
+      "variableIds": ["v_innovation", "v_broadband"],
+      "visualStatus": "text_only",
+      "visualNotes": "",
+      "evidence": [{ "page": 2, "quote": "Figure 2: The dynamic coefficients before broadband expansion are close to zero, while the coefficients after expansion become positive; the vertical axis is the estimated effect and the horizontal axis is event time.", "section": "动态趋势" }]
+    },
+    {
+      "id": "tab3",
+      "kind": "table",
+      "label": "Robustness Table 3",
+      "page": 2,
+      "caption": "替换为每万人发明专利后的稳健性结果。",
+      "reading": "比较替代因变量下的系数方向与基准结果，并注意示例没有提供人口口径细节。",
+      "elements": [{ "name": "替代创新测量", "meaning": "检查基准结论是否依赖专利计数口径" }],
+      "linkedFormulaIds": ["f1"],
+      "linkedConceptIds": [],
+      "claimIds": ["c1"],
+      "variableIds": ["v_innovation", "v_broadband"],
+      "visualStatus": "text_only",
+      "visualNotes": "",
+      "evidence": [{ "page": 2, "quote": "Robustness Table 3 replaces patent counts with invention patents per capita and the coefficient remains positive.", "section": "稳健性检验" }]
+    }
+  ],
+  "validationChain": [
+    {
+      "step": 1,
+      "question": "宽带与创新的基准条件相关关系是什么？",
+      "method": "读取双向固定效应模型和表2系数、标准误及固定效应。",
+      "formulaIds": ["f1"],
+      "exhibitIds": ["tab2"],
+      "claimIds": ["c1"],
+      "result": "合成文本报告系数0.18、标准误0.05。",
+      "limitations": ["系数方向和显著性不能单独证明因果关系。"],
+      "evidence": [{ "page": 2, "quote": "Table 2: In the two-way fixed-effects regression, the coefficient on Broadband is 0.18 with a standard error of 0.05, and city and year fixed effects are included.", "section": "基准结果" }]
+    },
+    {
+      "step": 2,
+      "question": "扩张前是否已存在明显差异趋势？",
+      "method": "将图2的扩张前动态系数与条件平行趋势假设连接。",
+      "formulaIds": ["f1"],
+      "exhibitIds": ["fig2"],
+      "claimIds": ["c2"],
+      "result": "图注称扩张前系数接近零、扩张后转正。",
+      "limitations": ["未直接检查图像、置信区间和事件研究设定。"],
+      "evidence": [{ "page": 2, "quote": "Figure 2: The dynamic coefficients before broadband expansion are close to zero, while the coefficients after expansion become positive; the vertical axis is the estimated effect and the horizontal axis is event time.", "section": "动态趋势" }]
+    },
+    {
+      "step": 3,
+      "question": "结果是否只由一种创新测量驱动？",
+      "method": "将因变量替换为人均发明专利并比较方向。",
+      "formulaIds": ["f1"],
+      "exhibitIds": ["tab3"],
+      "claimIds": ["c1"],
+      "result": "合成文本称替代测量下系数仍为正。",
+      "limitations": ["未提供人口口径、完整系数和不确定性。"],
+      "evidence": [{ "page": 2, "quote": "Robustness Table 3 replaces patent counts with invention patents per capita and the coefficient remains positive.", "section": "稳健性检验" }]
+    }
+  ],
+  "variables": [
+    {
+      "id": "v_innovation",
+      "name": "每万人发明专利授权量",
+      "concept": "urban_innovation_output",
+      "role": "dependent",
+      "definition": "城市创新产出的专利强度测量",
+      "measure": "发明专利授权数除以常住人口，再乘以10000",
+      "unit": "件/万人",
+      "dataSource": "《中国城市统计年鉴》",
+      "coverage": "2011—2020年中国地级市平衡面板",
+      "processing": ["计算每万人发明专利授权量"],
+      "queryWindow": {
+        "status": "ready",
+        "source": "《中国城市统计年鉴》",
+        "timeRange": { "start": "2011", "end": "2020", "frequency": "year" },
+        "observationUnit": "城市—年份",
+        "filters": [
+          { "field": "行政级别", "operator": "eq", "values": ["地级市"], "reason": "匹配论文样本" },
+          { "field": "行政区划发生调整", "operator": "eq", "values": ["否"], "reason": "论文剔除发生调整的城市" }
+        ],
+        "returnFields": ["城市", "年份", "发明专利授权数", "常住人口"],
+        "joinKeys": ["城市", "年份"],
+        "notes": ["这是语义级查询窗口；实际查询仍需映射年鉴版本、表号和字段代码。", "插件不会执行该查询。"],
+        "evidence": [
+          { "page": 1, "quote": "本文使用2011—2020年中国地级市平衡面板，剔除行政区划发生调整的城市，并以城市—年份为观测单位。", "section": "样本" },
+          { "page": 1, "quote": "因变量为每万人发明专利授权量，数据来自《中国城市统计年鉴》，返回城市、年份、发明专利授权数和常住人口字段，并以城市和年份作为连接键。", "section": "变量" }
+        ]
+      },
+      "evidence": [{ "page": 1, "quote": "因变量为每万人发明专利授权量，数据来自《中国城市统计年鉴》，返回城市、年份、发明专利授权数和常住人口字段，并以城市和年份作为连接键。", "section": "变量" }],
+      "confidence": 0.99,
+      "unresolved": ["未提供年鉴具体版本、表号与字段代码"]
+    },
+    {
+      "id": "v_broadband",
+      "name": "每百人宽带接入户数",
+      "concept": "digital_infrastructure",
+      "role": "independent",
+      "definition": "城市数字基础设施的宽带普及测量",
+      "measure": "宽带接入户数除以常住人口，再乘以100",
+      "unit": "户/百人",
+      "dataSource": "《中国城市统计年鉴》",
+      "coverage": "2011—2020年中国地级市平衡面板",
+      "processing": ["计算每百人宽带接入户数"],
+      "queryWindow": {
+        "status": "ready",
+        "source": "《中国城市统计年鉴》",
+        "timeRange": { "start": "2011", "end": "2020", "frequency": "year" },
+        "observationUnit": "城市—年份",
+        "filters": [
+          { "field": "行政级别", "operator": "eq", "values": ["地级市"], "reason": "匹配论文样本" },
+          { "field": "行政区划发生调整", "operator": "eq", "values": ["否"], "reason": "匹配平衡面板筛选" }
+        ],
+        "returnFields": ["城市", "年份", "宽带接入户数", "常住人口"],
+        "joinKeys": ["城市", "年份"],
+        "notes": ["这是语义级查询窗口；实际查询仍需映射年鉴版本、表号和字段代码。", "插件不会执行该查询。"],
+        "evidence": [
+          { "page": 1, "quote": "本文使用2011—2020年中国地级市平衡面板，剔除行政区划发生调整的城市，并以城市—年份为观测单位。", "section": "样本" },
+          { "page": 1, "quote": "核心自变量为每百人宽带接入户数，数据来自《中国城市统计年鉴》，返回城市、年份、宽带接入户数和常住人口字段，并以城市和年份作为连接键。", "section": "变量" }
+        ]
+      },
+      "evidence": [{ "page": 1, "quote": "核心自变量为每百人宽带接入户数，数据来自《中国城市统计年鉴》，返回城市、年份、宽带接入户数和常住人口字段，并以城市和年份作为连接键。", "section": "变量" }],
+      "confidence": 0.99,
+      "unresolved": ["未提供年鉴具体版本、表号与字段代码"]
+    },
+    {
+      "id": "v_gdp",
+      "name": "实际人均GDP的自然对数",
+      "concept": "economic_development",
+      "role": "control",
+      "definition": "控制城市经济发展水平",
+      "measure": "实际人均GDP的自然对数",
+      "unit": "对数值",
+      "dataSource": "《中国城市统计年鉴》",
+      "coverage": "2011—2020年中国地级市平衡面板",
+      "processing": ["GDP平减并除以常住人口", "取自然对数"],
+      "queryWindow": {
+        "status": "partial",
+        "source": "《中国城市统计年鉴》",
+        "timeRange": { "start": "2011", "end": "2020", "frequency": "year" },
+        "observationUnit": "城市—年份",
+        "filters": [{ "field": "行政级别", "operator": "eq", "values": ["地级市"], "reason": "匹配论文样本" }],
+        "returnFields": ["城市", "年份", "GDP", "常住人口", "GDP平减指数"],
+        "joinKeys": ["城市", "年份"],
+        "notes": ["GDP平减指数来源和基期未明确，因此不能标为ready。", "插件不会执行该查询。"],
+        "evidence": [
+          { "page": 1, "quote": "本文使用2011—2020年中国地级市平衡面板，剔除行政区划发生调整的城市，并以城市—年份为观测单位。", "section": "样本" },
+          { "page": 1, "quote": "控制变量为实际人均GDP的自然对数，数据来自《中国城市统计年鉴》；示例没有给出GDP平减指数和具体字段代码。", "section": "变量" }
+        ]
+      },
+      "evidence": [{ "page": 1, "quote": "控制变量为实际人均GDP的自然对数，数据来自《中国城市统计年鉴》；示例没有给出GDP平减指数和具体字段代码。", "section": "变量" }],
+      "confidence": 0.99,
+      "unresolved": ["缺少GDP平减指数来源、基期和字段代码"]
+    }
+  ],
+  "dataAvailability": "只确定查询窗口；是否可访问《中国城市统计年鉴》以及具体字段代码需要使用者另行确认。",
+  "limitations": ["所有内容均为合成示例。", "图表仅按文字和图注分析，未直接检查视觉对象。", "文本所述相关关系不应被自动升级为因果结论。"],
+  "openQuestions": ["需要核对年鉴版本、行政区划代码、人口口径、GDP平减指数及事件研究完整设定。"],
+  "notes": "SYNTHETIC EXAMPLE / 仅用于演示深读与查询窗口"
+}

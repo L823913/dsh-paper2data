@@ -1,0 +1,13 @@
+node_modules/
+paper2data-workspace/
+demo-output/
+*.tgz
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+coverage/
+.dsh-sandbox/
+.dsh-tools/
+release/

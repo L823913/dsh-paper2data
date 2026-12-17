@@ -1,0 +1,70 @@
+{
+  "name": "dsh-paper2data",
+  "version": "0.2.0",
+  "description": "DeepSeek Harness 论文深读插件：重建研究故事、概念词典、公式推导、图表与结论验证链，并为特定变量生成数据查询窗口；不下载、导入或处理外部数据。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "examples",
+    "docs",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "selfcheck": "node scripts/selfcheck.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "demo": "node scripts/demo.mjs",
+    "check": "npm run selfcheck && npm test && npm run smoke"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek",
+    "deepseek-harness",
+    "academic-research",
+    "close-reading",
+    "literature-review",
+    "formula-reasoning",
+    "scientific-figures",
+    "query-planning"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.2.0-0 <0.4.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/L823913/dsh-paper2data.git"
+  },
+  "homepage": "https://github.com/L823913/dsh-paper2data#readme",
+  "bugs": {
+    "url": "https://github.com/L823913/dsh-paper2data/issues"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "csv-stringify": "6.9.0",
+    "pdfjs-dist": "6.5.438",
+    "zod": "4.6.7"
+  }
+}

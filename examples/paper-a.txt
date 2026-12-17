@@ -1,0 +1,18 @@
+===== PAGE 1 =====
+自适应可靠性加权：一种噪声标签学习方法（合成示例论文 A）
+
+固定阈值把所有样本分成可信与不可信两类，却忽略了样本可靠程度是连续的，因此可能同时误删难样本和保留噪声样本。
+本文的核心思想是先用模型估计每个样本的可靠程度，再把可靠程度连续地转换为损失权重，最后检验这种加权是否改善噪声环境下的预测。
+Definition 1: The reliability score r_i represents the estimated probability that sample i is correctly labeled.
+Equation (1): r_i = 1 / (1 + exp(-z_i)), where z_i is the reliability logit produced by the gate network.
+可靠性门控不是直接判断标签真假，而是为后续加权提供一个介于0和1之间的连续分数。
+
+===== PAGE 2 =====
+Equation (2): w_i = r_i / (r_i + lambda), where lambda > 0 controls how quickly the weight rises with reliability.
+From equation (2), dw_i/dr_i = lambda / (r_i + lambda)^2, so the sample weight increases with reliability.
+Equation (3): L = -(1/N) sum_i w_i [y_i log(p_i) + (1-y_i) log(1-p_i)], where p_i is the predicted positive-class probability.
+把公式(2)代入公式(3)，高可靠样本对总损失的贡献更大，而低可靠样本仍然保留较小的非零权重。
+Figure 1: The adaptive weight curve has reliability r on the horizontal axis and sample weight w on the vertical axis; larger lambda shifts the curve rightward.
+Table 1: The proposed method achieves 81% accuracy under 40% label noise, compared with 74% for the fixed-threshold baseline.
+Ablation row A2 removes adaptive weighting and accuracy falls to 75%, showing that the gain is not produced by the gate network alone.
+本文仅用于演示公式、图表和验证链分析，不对应真实方法或真实实验结果。

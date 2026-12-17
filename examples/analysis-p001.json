@@ -1,0 +1,250 @@
+{
+  "title": "自适应可靠性加权：一种噪声标签学习方法（合成示例论文 A）",
+  "authors": ["合成示例"],
+  "year": 2026,
+  "doi": "",
+  "researchQuestion": "如何利用连续的样本可靠程度改善噪声标签学习？",
+  "design": "方法构造、性质分析与合成实验对照",
+  "sample": "合成的40%标签噪声实验",
+  "readingGuide": {
+    "oneSentence": "作者把样本可靠程度先变成连续分数，再变成损失权重，用加权训练减少噪声标签的影响。",
+    "problem": "固定阈值无法充分利用样本可靠程度的连续差异。",
+    "gap": "固定阈值可能误删难样本并保留噪声样本。",
+    "coreIdea": "可靠性估计、连续加权和噪声实验验证构成同一条故事线。",
+    "narrative": "作者先指出固定阈值的粗糙性，再定义可靠性分数；随后将分数映射为样本权重并代入损失函数；最后用权重曲线解释机制，用对照和消融实验检验性能增益及其来源。",
+    "prerequisites": ["Sigmoid函数", "交叉熵损失", "对照实验与消融实验"],
+    "storyBeats": [
+      {
+        "order": 1,
+        "title": "固定阈值为什么不够",
+        "whatAuthorDoes": "指出二值筛选同时带来误删和保留噪声的问题。",
+        "whyItMatters": "它定义了后文连续加权要解决的痛点。",
+        "claimIds": [],
+        "formulaIds": [],
+        "exhibitIds": [],
+        "evidence": [{ "page": 1, "quote": "固定阈值把所有样本分成可信与不可信两类，却忽略了样本可靠程度是连续的，因此可能同时误删难样本和保留噪声样本。", "section": "问题引入" }]
+      },
+      {
+        "order": 2,
+        "title": "先估计样本可靠性",
+        "whatAuthorDoes": "定义可靠性概念，并用Sigmoid将门控输出映射到0和1之间。",
+        "whyItMatters": "这是后续所有权重计算的前置量。",
+        "claimIds": [],
+        "formulaIds": ["f1"],
+        "exhibitIds": [],
+        "evidence": [{ "page": 1, "quote": "Equation (1): r_i = 1 / (1 + exp(-z_i)), where z_i is the reliability logit produced by the gate network.", "section": "方法" }]
+      },
+      {
+        "order": 3,
+        "title": "把可靠性变成训练权重",
+        "whatAuthorDoes": "构造单调权重函数，再将权重代入二元交叉熵。",
+        "whyItMatters": "这一步把抽象可靠性转化为实际训练行为。",
+        "claimIds": [],
+        "formulaIds": ["f2", "f3"],
+        "exhibitIds": ["fig1"],
+        "evidence": [{ "page": 2, "quote": "把公式(2)代入公式(3)，高可靠样本对总损失的贡献更大，而低可靠样本仍然保留较小的非零权重。", "section": "方法解释" }]
+      },
+      {
+        "order": 4,
+        "title": "验证性能和增益来源",
+        "whatAuthorDoes": "用表格比较噪声环境下的准确率，再用消融实验移除自适应权重。",
+        "whyItMatters": "作者不仅展示有效，还试图证明增益来自加权机制。",
+        "claimIds": ["c1"],
+        "formulaIds": ["f2", "f3"],
+        "exhibitIds": ["tab1"],
+        "evidence": [{ "page": 2, "quote": "Ablation row A2 removes adaptive weighting and accuracy falls to 75%, showing that the gain is not produced by the gate network alone.", "section": "消融实验" }]
+      }
+    ]
+  },
+  "conclusions": [
+    {
+      "id": "c1",
+      "statement": "在该合成实验中，自适应可靠性加权比固定阈值基线取得更高的噪声标签准确率。",
+      "evidence": [{ "page": 2, "quote": "Table 1: The proposed method achieves 81% accuracy under 40% label noise, compared with 74% for the fixed-threshold baseline.", "section": "实验结果" }],
+      "confidence": 0.99
+    }
+  ],
+  "concepts": [
+    {
+      "id": "k1",
+      "name": "样本可靠性分数",
+      "definition": "模型估计样本标签正确的概率，而不是直接给出真假二值判断。",
+      "whyItMatters": "它提供连续的样本质量信号。",
+      "novelty": "在该合成故事中，它将固定筛选转化为连续加权。",
+      "commonConfusion": "可靠性分数是模型估计值，不等于已知的真实标签正确概率。",
+      "evidence": [{ "page": 1, "quote": "Definition 1: The reliability score r_i represents the estimated probability that sample i is correctly labeled.", "section": "定义" }]
+    },
+    {
+      "id": "k2",
+      "name": "自适应样本权重",
+      "definition": "由可靠性分数连续计算、并进入损失函数的样本权重。",
+      "whyItMatters": "决定不同样本对训练目标的相对贡献。",
+      "novelty": "低可靠样本被降权而非直接删除。",
+      "commonConfusion": "权重不是预测类别概率，也不是损失本身。",
+      "evidence": [{ "page": 2, "quote": "Equation (2): w_i = r_i / (r_i + lambda), where lambda > 0 controls how quickly the weight rises with reliability.", "section": "方法" }]
+    }
+  ],
+  "formulas": [
+    {
+      "id": "f1",
+      "label": "公式(1)：可靠性映射",
+      "page": 1,
+      "expression": "r_i = \\frac{1}{1 + e^{-z_i}}",
+      "format": "latex",
+      "transcription": "reconstructed",
+      "purpose": "把门控网络的实数输出压缩为0到1之间的可靠性分数。",
+      "symbols": [
+        { "symbol": "r_i", "meaning": "样本i的可靠性分数", "unit": "无量纲" },
+        { "symbol": "z_i", "meaning": "门控网络输出的可靠性logit", "unit": "无量纲" }
+      ],
+      "assumptions": ["z_i为有限实数"],
+      "derivationSteps": [],
+      "dependsOn": [],
+      "variableIds": [],
+      "evidence": [{ "page": 1, "quote": "Equation (1): r_i = 1 / (1 + exp(-z_i)), where z_i is the reliability logit produced by the gate network.", "section": "方法" }]
+    },
+    {
+      "id": "f2",
+      "label": "公式(2)：自适应权重",
+      "page": 2,
+      "expression": "w_i = \\frac{r_i}{r_i + \\lambda}",
+      "format": "latex",
+      "transcription": "reconstructed",
+      "purpose": "将可靠性连续映射为损失权重。",
+      "symbols": [
+        { "symbol": "w_i", "meaning": "样本i的损失权重", "unit": "无量纲" },
+        { "symbol": "r_i", "meaning": "公式(1)定义的可靠性分数", "unit": "无量纲" },
+        { "symbol": "lambda", "meaning": "控制权重上升速度的正超参数", "unit": "无量纲" }
+      ],
+      "assumptions": ["lambda > 0", "r_i位于0和1之间"],
+      "derivationSteps": [
+        {
+          "order": 1,
+          "expression": "dw_i/dr_i = lambda / (r_i + lambda)^2",
+          "explanation": "对r_i求导，分母平方为正，因此在lambda>0时权重随可靠性单调增加。",
+          "source": "paper_explicit"
+        }
+      ],
+      "dependsOn": ["f1"],
+      "variableIds": [],
+      "evidence": [
+        { "page": 2, "quote": "Equation (2): w_i = r_i / (r_i + lambda), where lambda > 0 controls how quickly the weight rises with reliability.", "section": "方法" },
+        { "page": 2, "quote": "From equation (2), dw_i/dr_i = lambda / (r_i + lambda)^2, so the sample weight increases with reliability.", "section": "公式性质" }
+      ]
+    },
+    {
+      "id": "f3",
+      "label": "公式(3)：可靠性加权损失",
+      "page": 2,
+      "expression": "L = -\\frac{1}{N}\\sum_i w_i[y_i\\log p_i + (1-y_i)\\log(1-p_i)]",
+      "format": "latex",
+      "transcription": "reconstructed",
+      "purpose": "让不同可靠性的样本对训练损失产生不同贡献。",
+      "symbols": [
+        { "symbol": "L", "meaning": "加权二元交叉熵损失", "unit": "无量纲" },
+        { "symbol": "p_i", "meaning": "样本i预测为正类的概率", "unit": "无量纲" },
+        { "symbol": "y_i", "meaning": "样本i的标签", "unit": "0或1" },
+        { "symbol": "N", "meaning": "样本总数", "unit": "个" }
+      ],
+      "assumptions": ["0 < p_i < 1", "N > 0"],
+      "derivationSteps": [
+        {
+          "order": 1,
+          "expression": "w_i = r_i / (r_i + lambda) 代入加权交叉熵",
+          "explanation": "这是模型根据正文补全的代入关系；不是额外的作者公式。",
+          "source": "agent_derivation"
+        }
+      ],
+      "dependsOn": ["f2"],
+      "variableIds": [],
+      "evidence": [
+        { "page": 2, "quote": "Equation (3): L = -(1/N) sum_i w_i [y_i log(p_i) + (1-y_i) log(1-p_i)], where p_i is the predicted positive-class probability.", "section": "方法" },
+        { "page": 2, "quote": "把公式(2)代入公式(3)，高可靠样本对总损失的贡献更大，而低可靠样本仍然保留较小的非零权重。", "section": "方法解释" }
+      ]
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "fig1",
+      "kind": "figure",
+      "label": "Figure 1",
+      "page": 2,
+      "caption": "The adaptive weight curve has reliability r on the horizontal axis and sample weight w on the vertical axis; larger lambda shifts the curve rightward.",
+      "reading": "根据标题文字，应将横轴可靠性、纵轴权重与公式(2)对应，并比较lambda变化造成的曲线平移；未直接检查图像像素。",
+      "elements": [
+        { "name": "横轴r", "meaning": "公式(1)的可靠性分数" },
+        { "name": "纵轴w", "meaning": "公式(2)的样本权重" },
+        { "name": "lambda曲线", "meaning": "展示超参数对权重映射的影响" }
+      ],
+      "linkedFormulaIds": ["f1", "f2"],
+      "linkedConceptIds": ["k1", "k2"],
+      "claimIds": [],
+      "variableIds": [],
+      "visualStatus": "text_only",
+      "visualNotes": "",
+      "evidence": [{ "page": 2, "quote": "Figure 1: The adaptive weight curve has reliability r on the horizontal axis and sample weight w on the vertical axis; larger lambda shifts the curve rightward.", "section": "图注" }]
+    },
+    {
+      "id": "tab1",
+      "kind": "table",
+      "label": "Table 1 / Ablation A2",
+      "page": 2,
+      "caption": "噪声标签准确率和消融结果。",
+      "reading": "先比较81%与74%的主对照，再观察移除自适应权重后75%的消融结果，区分整体性能与机制来源。",
+      "elements": [
+        { "name": "主对照", "meaning": "提出方法与固定阈值基线的准确率比较" },
+        { "name": "A2消融", "meaning": "移除自适应权重后的准确率" }
+      ],
+      "linkedFormulaIds": ["f2", "f3"],
+      "linkedConceptIds": ["k2"],
+      "claimIds": ["c1"],
+      "variableIds": [],
+      "visualStatus": "text_only",
+      "visualNotes": "",
+      "evidence": [
+        { "page": 2, "quote": "Table 1: The proposed method achieves 81% accuracy under 40% label noise, compared with 74% for the fixed-threshold baseline.", "section": "实验结果" },
+        { "page": 2, "quote": "Ablation row A2 removes adaptive weighting and accuracy falls to 75%, showing that the gain is not produced by the gate network alone.", "section": "消融实验" }
+      ]
+    }
+  ],
+  "validationChain": [
+    {
+      "step": 1,
+      "question": "权重是否真的随可靠性增加？",
+      "method": "对公式(2)求导，并用Figure 1的文字说明核对曲线含义。",
+      "formulaIds": ["f2"],
+      "exhibitIds": ["fig1"],
+      "claimIds": [],
+      "result": "lambda>0时导数为正，权重单调增加。",
+      "limitations": ["这是函数性质，不是实验效果证据。"],
+      "evidence": [{ "page": 2, "quote": "From equation (2), dw_i/dr_i = lambda / (r_i + lambda)^2, so the sample weight increases with reliability.", "section": "公式性质" }]
+    },
+    {
+      "step": 2,
+      "question": "方法在噪声环境下是否优于固定阈值？",
+      "method": "比较同一噪声比例下的准确率。",
+      "formulaIds": ["f3"],
+      "exhibitIds": ["tab1"],
+      "claimIds": ["c1"],
+      "result": "合成文本报告81%对74%。",
+      "limitations": ["未提供数据集、重复实验或置信区间。"],
+      "evidence": [{ "page": 2, "quote": "Table 1: The proposed method achieves 81% accuracy under 40% label noise, compared with 74% for the fixed-threshold baseline.", "section": "实验结果" }]
+    },
+    {
+      "step": 3,
+      "question": "增益是否来自自适应加权而非门控网络本身？",
+      "method": "移除自适应加权进行消融对照。",
+      "formulaIds": ["f2", "f3"],
+      "exhibitIds": ["tab1"],
+      "claimIds": ["c1"],
+      "result": "合成文本报告消融后准确率降至75%。",
+      "limitations": ["单次合成消融不能排除全部替代解释。"],
+      "evidence": [{ "page": 2, "quote": "Ablation row A2 removes adaptive weighting and accuracy falls to 75%, showing that the gain is not produced by the gate network alone.", "section": "消融实验" }]
+    }
+  ],
+  "variables": [],
+  "dataAvailability": "该合成方法论文没有需要建立的外部实证变量查询窗口。",
+  "limitations": ["所有内容均为合成示例。", "Figure 1和Table 1仅按文字分析，未直接检查视觉对象。"],
+  "openQuestions": ["真实研究还需核对数据集、训练细节、重复实验与统计不确定性。"],
+  "notes": "SYNTHETIC EXAMPLE / 仅用于演示深读结构"
+}

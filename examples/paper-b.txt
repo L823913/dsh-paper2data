@@ -1,0 +1,20 @@
+===== PAGE 1 =====
+数字基础设施与城市创新：合成示例论文 B
+
+既有研究说明数字基础设施可能降低信息成本，但较少区分城市间固定的创新禀赋差异和共同年份冲击。
+本文讲述的故事是：宽带普及降低知识交流成本，进而提高城市创新产出；作者先用双向固定效应控制不随时间变化的城市特征和共同年份冲击，再检查动态趋势与替代测量。
+本文使用2011—2020年中国地级市平衡面板，剔除行政区划发生调整的城市，并以城市—年份为观测单位。
+Equation (1): Innovation_it = beta Broadband_it + gamma X_it + mu_i + lambda_t + epsilon_it, where mu_i denotes city fixed effects and lambda_t denotes year fixed effects.
+系数beta刻画同一城市宽带普及变化与创新变化之间的关系，识别依赖条件平行趋势，而不是简单比较不同城市的平均值。
+因变量为每万人发明专利授权量，数据来自《中国城市统计年鉴》，返回城市、年份、发明专利授权数和常住人口字段，并以城市和年份作为连接键。
+核心自变量为每百人宽带接入户数，数据来自《中国城市统计年鉴》，返回城市、年份、宽带接入户数和常住人口字段，并以城市和年份作为连接键。
+控制变量为实际人均GDP的自然对数，数据来自《中国城市统计年鉴》；示例没有给出GDP平减指数和具体字段代码。
+
+===== PAGE 2 =====
+Table 2: In the two-way fixed-effects regression, the coefficient on Broadband is 0.18 with a standard error of 0.05, and city and year fixed effects are included.
+表2支持宽带普及与城市创新正相关，但系数大小依赖指标单位和固定效应设定。
+Figure 2: The dynamic coefficients before broadband expansion are close to zero, while the coefficients after expansion become positive; the vertical axis is the estimated effect and the horizontal axis is event time.
+图2用于检查扩张前是否已经存在差异趋势，而不是用来证明所有城市都具有完全相同的效应。
+Robustness Table 3 replaces patent counts with invention patents per capita and the coefficient remains positive.
+作者因此声称结果并非只由一种专利测量驱动，但示例未提供人口口径和平减指数细节。
+本文仅用于演示实证故事、公式、图表和查询窗口分析，不对应真实论文或真实估计结果。
